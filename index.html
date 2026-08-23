@@ -19,11 +19,23 @@
     body {
       background-color: #ffffff;
       font-family: 'Poppins', sans-serif;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 20px;
       -webkit-font-smoothing: antialiased;
+    }
+
+    .spotify-container {
+      width: 100%;
+      max-width: 400px; /* Adjust this value to make it wider or narrower */
+    }
+
+    .spotify-container iframe {
+      width: 100%;
+      border-radius: 12px;
+      border: 0;
     }
 
     .coming-soon {
@@ -36,7 +48,16 @@
 </head>
 <body>
 
-  <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/6PlY05k9lYs2OPfkLKKcEp?utm_source=generator&si=2f653675d7cc4cb9" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <div class="spotify-container">
+    <iframe 
+      data-testid="embed-iframe" 
+      src="https://open.spotify.com/embed/album/6PlY05k9lYs2OPfkLKKcEp?utm_source=generator&si=2f653675d7cc4cb9" 
+      height="352" 
+      allowfullscreen="" 
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+      loading="lazy">
+    </iframe>
+  </div>
 
 </body>
 </html>
