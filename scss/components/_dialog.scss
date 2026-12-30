@@ -1,0 +1,40 @@
+// Kopīgais visiem uznirstošajiem logiem
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+dialog {
+  border: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  width: min(1160px, calc(100% - 32px));
+  height: fit-content;
+  max-width: none;
+  max-height: 84vh;
+  margin: 8vh auto auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 70px rgba($ink, 0.45);
+}
+dialog::backdrop {
+  background: rgba($ink, 0.5);
+}
+.dialog-bar {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  display: flex;
+  gap: 22px;
+  padding: 6px clamp(16px, 3vw, 28px);
+  z-index: 1;
+}
+.dialog-bar button:last-child {
+  margin-left: auto;
+}
+.dialog-bar button {
+  padding: 10px 0;
+  min-height: 44px;
+  @include underline;
+}

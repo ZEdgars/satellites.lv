@@ -1,0 +1,27 @@
+// Satellites LV. Kompilē ar `npm run build` -> css/main.css
+// Katra @use rinda ir viens fails šajā mapē. Secība ir svarīga.
+
+@use 'base/fonts';
+@use 'base/root';
+
+@use 'layout/header';
+@use 'sections/hero';
+@use 'sections/intro';
+@use 'sections/covers';
+@use 'components/rows';
+@use 'sections/concerts';
+@use 'sections/signup';
+@use 'sections/gallery';
+@use 'sections/band';
+@use 'sections/shop';
+@use 'layout/footer';
+
+@use 'components/to-top';
+@use 'components/dialog';
+@use 'components/record-dialog';
+@use 'components/product-dialog';
+@use 'components/cart-dialog';
+@use 'components/legal-dialog';
+@use 'components/cookies';
+
+@use 'sections/error';

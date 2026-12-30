@@ -1,0 +1,151 @@
+// Veikala plaukts un preču bildes
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 28px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+.tabs button {
+  padding: 12px 0 14px;
+  min-height: 44px;
+  color: var(--soft);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.tabs button:hover {
+  color: var(--ink);
+}
+.tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.tabs .note {
+  margin-left: auto;
+  padding: 12px 0 14px;
+}
+.shop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 3.4vw, 48px) clamp(14px, 2vw, 30px);
+  align-items: start;
+}
+.product-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  background: $grey;
+  overflow: hidden;
+}
+.product-art > svg {
+  width: 92%;
+  height: 92%;
+}
+.cd,
+.lp {
+  position: relative;
+  display: block;
+  width: 74%;
+  aspect-ratio: 1;
+}
+.lp {
+  width: 66%;
+  left: -9%;
+}
+.cd > *,
+.lp > :last-child {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow:
+    0 1px 2px rgba($ink, 0.3),
+    0 14px 26px -10px rgba($ink, 0.45);
+}
+.cd::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5%;
+  background: linear-gradient(90deg, rgba(#000, 0.35), rgba(#fff, 0.28) 55%, rgba(#000, 0.18));
+}
+.lp > i {
+  position: absolute;
+  inset: 3%;
+  left: auto;
+  width: 94%;
+  transform: translateX(30%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 2%, $cover 2.4% 16%, #15171c 16.6% 100%);
+  box-shadow: 0 14px 26px -10px rgba($ink, 0.5);
+}
+.lp > i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 3px, rgba(#fff, 0.05) 3px 4px);
+  -webkit-mask: radial-gradient(circle, transparent 17%, #000 17.5%);
+  mask: radial-gradient(circle, transparent 17%, #000 17.5%);
+}
+.product-art .lp > .cover-text,
+.product-art .cd > .cover-text {
+  display: flex;
+  padding: 8%;
+  font-size: clamp(20px, 2.7vw, 40px);
+}
+.product-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 12px;
+  line-height: 1.3;
+}
+.product-name span {
+  flex: none;
+  color: var(--soft);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.chips li {
+  border: 1px solid rgba($ink, 0.28);
+  padding: 2px 9px;
+  font-size: 14px;
+}
+button.product-art:hover + .product-name b {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.product-name b {
+  font-weight: 400;
+}
+.shop + p {
+  margin-top: clamp(24px, 3vw, 40px);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+@include below($bp-m) {
+  .shop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tabs {
+    gap: 0 20px;
+  }
+  .product-name {
+    display: block;
+  }
+  .product-name span {
+    display: block;
+  }
+}

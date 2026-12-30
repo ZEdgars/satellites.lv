@@ -1,0 +1,192 @@
+// Preces logs, daudzums un pogas
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+button.product-art {
+  cursor: pointer;
+}
+.product-plus {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+button.product-art:hover .product-plus {
+  background: $ink;
+  color: #fff;
+}
+.product-plus svg,
+.close svg,
+.quantity svg,
+.icon-bag {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.product-plus svg {
+  width: 16px;
+  height: 16px;
+}
+.chips .sold-out {
+  color: var(--soft);
+  background: rgba($ink, 0.07);
+}
+.chips small {
+  font-size: 13px;
+}
+#product-dialog {
+  width: min(980px, calc(100% - 32px));
+}
+#cart-dialog {
+  width: min(560px, calc(100% - 32px));
+  padding: 26px clamp(18px, 4vw, 36px) 32px;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+.close:hover {
+  background: $grey;
+}
+.product {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.product > .product-art {
+  background: $grey;
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 100%;
+}
+.product > .product-art > svg {
+  height: auto;
+}
+.product-info {
+  padding: 44px clamp(20px, 3.6vw, 40px) 32px;
+}
+.product-info h2 {
+  font-size: 48px;
+  margin: 6px 44px 18px 0;
+}
+.price {
+  font-size: 24px;
+  line-height: 1.3;
+}
+.product-text {
+  margin: 22px 0;
+}
+.product-text a {
+  white-space: nowrap;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 24px;
+}
+.options button {
+  min-width: 52px;
+  min-height: 48px;
+  padding: 0 16px;
+  text-align: center;
+  border: 1px solid rgba($ink, 0.35);
+}
+.options button:hover {
+  border-color: $ink;
+}
+.options [aria-pressed='true'] {
+  background: $ink;
+  color: #fff;
+}
+.options :disabled {
+  text-decoration: line-through;
+  color: var(--soft);
+  cursor: default;
+  border-color: var(--line);
+}
+.quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba($ink, 0.35);
+}
+.quantity button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.quantity button:hover {
+  background: $grey;
+}
+.quantity :disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.quantity output {
+  min-width: 28px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 22px;
+  margin: 22px 0 12px;
+  background: $ink;
+  color: #fff;
+}
+.button:hover {
+  background: $tint-dark;
+}
+.button:disabled {
+  background: $disabled;
+  color: $soft;
+  cursor: default;
+}
+@include below($bp-s) {
+  .product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product > .product-art {
+    aspect-ratio: 4/3;
+    height: auto;
+    min-height: 0;
+  }
+  .product .cd {
+    width: 56%;
+  }
+  .product .lp {
+    width: 50%;
+  }
+  .product > .product-art > svg {
+    height: 92%;
+  }
+  .product-info {
+    padding-top: 24px;
+  }
+  .product-info h2 {
+    margin-right: 0;
+  }
+}

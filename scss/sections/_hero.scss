@@ -1,0 +1,98 @@
+// Lielā bilde un mūzikas poga
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.hero {
+  position: relative;
+  max-width: none;
+}
+.hero img {
+  width: 100%;
+  height: clamp(300px, 74vh, 860px);
+  object-fit: cover;
+  object-position: 46% 78%;
+}
+.hero-play {
+  position: absolute;
+  bottom: clamp(20px, 4vw, 48px);
+  right: var(--px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 16px;
+  @include display(22px, 1);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.hero-play svg {
+  flex: none;
+  width: 0.72em;
+  height: 0.8em;
+  fill: currentColor;
+}
+.hero-play:hover {
+  background: var(--soft);
+  color: #fff;
+}
+.hero-play:focus-visible {
+  outline-color: #fff;
+}
+.hero-play[hidden] {
+  display: none;
+}
+.hero-play .icon-stop,
+.hero-play.is-playing .icon-play {
+  display: none;
+}
+.hero-play.is-playing .icon-stop {
+  display: block;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 26px;
+}
+.wave i {
+  width: 2px;
+  height: var(--h);
+  background: currentColor;
+  opacity: 0.55;
+}
+.wave i.is-played {
+  opacity: 1;
+}
+.hero-play.is-playing .wave i {
+  animation: wv var(--d) ease-in-out infinite alternate;
+}
+@keyframes wv {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+.hero-player {
+  position: absolute;
+  bottom: clamp(20px, 4vw, 48px);
+  right: var(--px);
+  width: min(420px, calc(100% - 2 * var(--px)));
+  background: var(--bg);
+}
+.hero-player button {
+  display: block;
+  margin-left: auto;
+  padding: 10px 14px;
+  min-height: 44px;
+  @include underline;
+}
+@include below($bp-m) {
+  .hero img {
+    height: 56vh;
+    object-position: 44% 80%;
+  }
+}

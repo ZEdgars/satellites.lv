@@ -1,0 +1,16 @@
+// 404.html
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.error-title {
+  @include display(clamp(44px, 9vw, 120px), 0.98);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.error-title span {
+  display: block;
+  color: var(--tint);
+}
+.error-link {
+  margin-top: 28px;
+}

@@ -1,0 +1,61 @@
+// Grozs
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+#cart-dialog h2 {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+.cart-list li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.cart-list .product-art {
+  background: $grey;
+}
+.cart-list b,
+.cart-list .note {
+  display: block;
+  font-weight: 400;
+}
+.cart-list .quantity {
+  margin-top: 10px;
+}
+.cart-list .product-art .cover-text {
+  font-size: 13px;
+}
+.cart-line-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+.cart-line-end button {
+  min-height: 44px;
+  @include underline;
+  font-size: 14px;
+}
+.totals {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+.totals div:last-child {
+  font-size: 22px;
+  padding-top: 8px;
+}
+@include below($bp-s) {
+  .cart-list li {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+}

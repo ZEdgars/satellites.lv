@@ -1,0 +1,120 @@
+// Pamats: krāsas, atiestatīšana, virsraksti. Lapa vienmēr ir gaiša.
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #{$ink};
+  --tint: #{$tint};
+  --soft: #{$soft};
+  --line: #{rgba($ink, 0.17)};
+  --px: max(4vw, 16px, calc((100vw - 1360px) / 2));
+}
+// Bloki pamīšus balti un gaiši pelēki
+#albumi,
+#koncerti,
+#grupa {
+  --bg: #{$grey};
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Instrument,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--soft);
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: start;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+section,
+footer {
+  background: var(--bg);
+  padding: clamp(44px, 5.6vw, 84px) var(--px);
+}
+h2,
+h3,
+.display {
+  @include display(44px, 0.98);
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(44px, 5.4vw, 76px);
+  margin-bottom: clamp(20px, 2.6vw, 36px);
+}
+h2 span,
+h3 span {
+  display: block;
+  color: var(--tint);
+}
+.note {
+  color: var(--soft);
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.noscript {
+  padding: 24px var(--px);
+}

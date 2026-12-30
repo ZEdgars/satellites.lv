@@ -1,0 +1,122 @@
+// Pieteikšanās jaunumiem. Vienīgais krāsainais bloks.
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+#jaunumi {
+  --bg: #{$tint-light};
+  --soft: #{$ink};
+  --line: #{$ink};
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 6vw;
+  align-items: end;
+}
+#jaunumi h2 {
+  margin-bottom: 20px;
+}
+#jaunumi h2 span {
+  color: $accent-text;
+}
+#jaunumi h2 + p {
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.45;
+  max-width: 26em;
+}
+.field {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px solid var(--ink);
+  margin: 4px 0 16px;
+}
+.field:focus-within {
+  box-shadow: 0 2px 0 var(--ink);
+}
+.field input {
+  flex: 1;
+  font: inherit;
+  font-size: clamp(20px, 1.9vw, 26px);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 0;
+  outline: 0;
+}
+.field input::placeholder {
+  color: var(--ink);
+  opacity: 0.62;
+}
+.field button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+}
+.field button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.field button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.field svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.agree {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.agree input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.agree input:checked {
+  background: var(--ink);
+}
+.agree input:checked::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+#jaunumi form .note {
+  margin-top: 8px;
+}
+#signup-status {
+  min-height: 1.55em;
+  margin-top: 12px;
+}
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+@include below($bp-m) {
+  #jaunumi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}

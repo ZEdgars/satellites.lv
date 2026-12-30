@@ -1,0 +1,26 @@
+// League Gothic (virsraksti) un Instrument Sans (teksts). Abi ar SIL Open Font License.
+
+@font-face {
+  font-family: 'League Gothic';
+  font-display: swap;
+  src: url('../fonts/league-gothic-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0-FF, U+2013-2014, U+2018-201E, U+2026;
+}
+@font-face {
+  font-family: 'League Gothic';
+  font-display: swap;
+  src: url('../fonts/league-gothic-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+100-2AF;
+}
+@font-face {
+  font-family: Instrument;
+  font-display: swap;
+  src: url('../fonts/instrument-sans-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0-FF, U+2013-2014, U+2018-201E, U+2026;
+}
+@font-face {
+  font-family: Instrument;
+  font-display: swap;
+  src: url('../fonts/instrument-sans-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+100-2AF;
+}

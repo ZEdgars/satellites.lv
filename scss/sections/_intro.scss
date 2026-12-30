@@ -1,0 +1,27 @@
+// Ievads
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px 6vw;
+}
+.intro p {
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.45;
+  max-width: 36em;
+}
+.intro p + p {
+  margin-top: 1em;
+}
+@include below($bp-m) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.intro .intro-news {
+  font-size: 16px;
+  margin-top: 12px;
+}

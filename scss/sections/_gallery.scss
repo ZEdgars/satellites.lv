@@ -1,0 +1,74 @@
+// Fotoarhīvs
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.gallery-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 22px;
+  @include display(26px, 1);
+  color: rgba($ink, 0.32);
+}
+.gallery-years button {
+  color: var(--ink);
+  padding: 8px 0;
+  border-bottom: 2px solid var(--ink);
+}
+.gallery-years span {
+  padding: 8px 0;
+}
+.gallery {
+  --h: min(clamp(240px, 34vw, 440px), 51vw);
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px var(--px) 16px;
+  margin-inline: calc(-1 * var(--px));
+  scroll-padding-inline: var(--px);
+}
+.gallery figure {
+  flex: none;
+  scroll-snap-align: start;
+  width: calc(var(--h) * var(--r));
+}
+.gallery img {
+  height: var(--h);
+  width: 100%;
+  object-fit: cover;
+}
+figcaption {
+  margin-top: 10px;
+}
+figcaption .note {
+  display: block;
+}
+.gallery-nav {
+  display: flex;
+  margin-top: 6px;
+  gap: 12px;
+  margin-left: -8px;
+}
+.gallery-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #111;
+}
+.gallery-nav button:hover {
+  opacity: 0.6;
+}
+.gallery-nav button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.gallery-nav svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}

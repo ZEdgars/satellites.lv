@@ -1,0 +1,42 @@
+// Sīkdatņu josla
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+#cookies {
+  position: fixed;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  color: $ink;
+  border-top: 1px solid $ink;
+  padding: 16px var(--px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+#cookies[hidden] {
+  display: none;
+}
+#cookies p {
+  max-width: 46em;
+}
+#cookies div {
+  display: flex;
+  gap: 10px;
+}
+#cookies button {
+  min-height: 44px;
+  padding: 0 24px;
+  background: $ink;
+  color: #fff;
+}
+#cookies button:hover {
+  background: $tint-dark;
+}
+body:has(#cookies:not([hidden])) .to-top {
+  bottom: calc(var(--cookies-height, 90px) + 16px);
+}

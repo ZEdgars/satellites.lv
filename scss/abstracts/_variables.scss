@@ -1,0 +1,20 @@
+// Krāsas un lūzuma punkti. Krāsu maini šeit, un tā mainās visur.
+
+$ink: #1d2a4a; // teksts, pogas, kājene
+$soft: #4f5c84; // sekundārais teksts
+$tint: #7080ae; // virsrakstu otrā rinda, poga “uz augšu”
+$tint-dark: #56638a; // pogas, kad uzbrauc virsū
+$tint-light: #9fadd4; // e-pasta bloks, kājenes virsraksti
+$cover: #8391b8; // “Strāvojumu” pagaidu vāciņš
+$grey: #f2f2f3; // pelēkie bloki un preču lauciņi
+$mark: #e3e7f3; // trūkstošie dati juridiskajos tekstos
+$disabled: #dfe2ea;
+$accent-text: #3d4c7c; // virsraksta otrā rinda e-pasta blokā
+$on-dark-soft: #b4bfdc;
+
+// Lūzuma punkti (max-width)
+$bp-xs: 560px;
+$bp-s: 700px;
+$bp-m: 760px;
+$bp-l: 900px;
+$bp-xl: 1000px;

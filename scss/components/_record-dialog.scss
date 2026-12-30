@@ -1,0 +1,139 @@
+// Albuma logs
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.credits {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.credits > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 0 14px;
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+.credits dt {
+  color: var(--soft);
+  grid-row: 1/20;
+}
+.credits dd {
+  grid-column: 2;
+}
+.record {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  padding: 8px clamp(16px, 3vw, 28px) 32px;
+  align-items: start;
+}
+
+.record-head {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 20px 40px;
+  align-items: start;
+}
+.record-head > img,
+.record-head > .cover-text {
+  width: 100%;
+  aspect-ratio: 1;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.record-head > .cover-text {
+  font-size: 60px;
+}
+.record h2 {
+  font-size: 44px;
+  margin-bottom: 12px;
+}
+.record .rows li {
+  padding: 4px 0;
+}
+.record p {
+  max-width: 38em;
+  margin-bottom: 12px;
+}
+.record-head + .record-songs,
+.record > .player {
+  grid-column: 1/-1;
+}
+.record .rows .note {
+  margin-left: 14px;
+}
+.record .rows li > :first-child {
+  width: 1.8em;
+}
+.record .rows b {
+  flex: 1;
+}
+.record .rows .note {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.record-head p:last-child {
+  margin-bottom: 0;
+}
+.player {
+  display: block;
+  width: 100%;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+}
+a.player {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  background: $grey;
+  text-decoration: none;
+}
+a.player img {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+}
+a.player .display,
+a.player .note {
+  display: block;
+}
+a.player .display {
+  font-size: 30px;
+  margin-bottom: 4px;
+}
+a.player .player-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+a.player svg {
+  flex: none;
+  width: 14px;
+  height: 16px;
+  fill: currentColor;
+}
+a.player:hover .player-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@include below($bp-m) {
+  .record,
+  .record-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record > .credits {
+    order: 1;
+  }
+  .record > .player {
+    order: 2;
+  }
+  .record-head > img,
+  .record-head > .cover-text {
+    max-width: 280px;
+  }
+}

@@ -1,0 +1,87 @@
+// Kājene
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+footer {
+  --ink: #fff;
+  --soft: #{$on-dark-soft};
+  --line: #{rgba(#fff, 0.2)};
+  background: $ink;
+  color: #fff;
+  padding-bottom: 28px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 40px 4vw;
+}
+.footer-grid > a {
+  display: block;
+  width: min(100%, 300px);
+  container-type: inline-size;
+  text-decoration: none;
+  color: #fff;
+}
+.footer-grid > a svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+}
+.footer-grid > a span {
+  display: block;
+  @include display(28.6cqw, 0.8);
+  text-transform: uppercase;
+  color: $tint-light;
+  margin-top: 3.4cqw;
+}
+.footer-grid h3 {
+  font-size: 26px;
+  color: $tint-light;
+  margin-bottom: 8px;
+}
+.footer-grid li a {
+  display: block;
+  padding: 7px 0;
+  text-decoration: none;
+}
+footer a:hover {
+  color: #fff;
+}
+.footer-grid li a:hover {
+  text-decoration: underline;
+}
+.footer-bottom {
+  align-items: center;
+  padding-right: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 40px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(36px, 4.5vw, 64px);
+  padding-top: 18px;
+}
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.legal-links a {
+  display: block;
+  padding: 4px 0;
+  text-decoration: none;
+}
+.legal-links a:hover {
+  text-decoration: underline;
+}
+@include below($bp-m) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-grid > a {
+    grid-column: 1/-1;
+  }
+  .footer-bottom {
+    padding-right: 72px;
+  }
+}

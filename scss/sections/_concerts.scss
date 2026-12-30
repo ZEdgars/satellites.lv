@@ -1,0 +1,76 @@
+// Koncerti: gaidāmie, video un tā dziesmas
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.concert {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px 4vw;
+}
+.video {
+  position: relative;
+  display: block;
+  aspect-ratio: 16/9;
+  background: #1a120b;
+}
+.video img,
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.video span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 12px 18px 8px 0;
+}
+.subhead {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+.upcoming {
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.upcoming p {
+  padding-top: 14px;
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.45;
+  max-width: 36em;
+}
+.upcoming p + p {
+  font-size: 16px;
+}
+.upcoming b {
+  font-weight: 400;
+}
+.upcoming li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 60px;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+@include below($bp-xs) {
+  .upcoming li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@include below($bp-l) {
+  .concert {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.concert-text {
+  margin-top: 14px;
+}
+.concert-crew {
+  margin-top: 6px;
+}

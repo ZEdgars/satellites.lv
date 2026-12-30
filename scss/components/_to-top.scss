@@ -1,0 +1,37 @@
+// Poga “uz augšu”
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 5;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: $tint;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s,
+    background 0.2s;
+}
+.to-top:hover {
+  background: $tint-dark;
+}
+.to-top svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.to-top.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
