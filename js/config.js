@@ -19,9 +19,9 @@ SLV.config = {
      saturu, datumu un laiku (MK noteikumi Nr. 255, 25.1–25.7). */
   withdrawUrl: '',
 
-  /* Lielās bildes mūzikas poga: faili mapē audio/, piemēram ['1.mp3', '2.mp3']. Skan pēc kārtas.
-     Kamēr saraksts ir tukšs, poga atver koncerta video no norādītās sekundes. */
-  audio: [],
+  /* Lielās bildes mūzikas poga: faili mapē audio/. Ja to ir vairāki, skan pēc kārtas.
+     Ja faila nav vai sarakstā nekā nav, poga atver koncerta video no norādītās sekundes. */
+  audio: ['ego-uguno.mp3'],
   audioFallbackStart: 340,
 
   /* JURIDISKIE DATI: parādās privātuma politikā un pirkuma noteikumos. Kamēr kaut kas ir tukšs, tur redzams “Melnraksts”. */

@@ -10,7 +10,7 @@ SLV.data = {
   /* Koncerta video: YouTube ID, no kuras sekundes sākt, un dziesmas ar laiku. */
   concert: {
     youtube: 'UKiNQzxFMz4',
-    start: 93,
+    start: 0,
     songs: [
       ['0:00', 'Es došos tālu'],
       ['5:40', 'Pirmais'],

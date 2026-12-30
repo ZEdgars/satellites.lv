@@ -71,7 +71,11 @@
     const track = new Audio();
     track.preload = 'none';
     track.src = `audio/${file}`;
-    track.addEventListener('ended', () => track === playing && playNext());
+    track.addEventListener('ended', () => {
+      if (track !== playing) return;
+      if (turn < tracks.length - 1) playNext();
+      else stopMusic();
+    });
     track.addEventListener('timeupdate', () => {
       if (track === playing && track.duration) showProgress(track.currentTime / track.duration);
     });
@@ -93,11 +97,17 @@
   function playNext() {
     playVideo(concert.start); // vienlaikus skan tikai viens
     turn = (turn + 1) % tracks.length;
-    playing = tracks[turn];
+    const track = tracks[turn];
+    playing = track;
     playing.currentTime = 0;
     showProgress(0);
     showPlaying(true);
-    playing.play().catch(stopMusic);
+    track.play().catch(() => {
+      if (track !== playing) return; // apturēja, pirms sāka skanēt
+      stopMusic();
+      tracks.splice(turn, 1); // faila nav vai to nevar atskaņot
+      playVideoInstead();
+    });
   }
 
   /* Ja mūzikas failu nav, bildes stūrī atveras mazs YouTube atskaņotājs. */
@@ -116,11 +126,15 @@
     close.focus({ preventScroll: true });
   }
 
+  function playVideoInstead() {
+    if (video) openHeroPlayer();
+    else if (embeds.youtube) consent.ask({ then: openHeroPlayer });
+    else showPlaying(true); // priekšskatījumā kustas tikai celiņš
+  }
+
   button.addEventListener('click', () => {
     if (button.classList.contains('is-playing')) stopMusic();
     else if (tracks.length) playNext();
-    else if (video) openHeroPlayer();
-    else if (embeds.youtube) consent.ask({ then: openHeroPlayer });
-    else showPlaying(true); // priekšskatījumā kustas tikai celiņš
+    else playVideoInstead();
   });
 })();
