@@ -1,63 +1,425 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="lv">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Satellites LV</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Satellites LV</title>
+    <meta
+      name="description"
+      content="Satellites LV, rokgrupa no Rīgas. Albumi, singli, koncerti un foto kopš 1996. gada."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://satellites.lv/" />
+    <link rel="alternate" hreflang="lv" href="https://satellites.lv/" />
+    <link rel="alternate" hreflang="en" href="https://satellites.lv/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://satellites.lv/" />
+    <link rel="icon" href="images/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <!-- Priekšskatījums, kad dalās ar saiti -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Satellites LV" />
+    <meta property="og:title" content="Satellites LV" />
+    <meta
+      property="og:description"
+      content="Satellites LV, rokgrupa no Rīgas. Albumi, singli, koncerti un foto kopš 1996. gada."
+    />
+    <meta property="og:url" content="https://satellites.lv/" />
+    <meta property="og:image" content="https://satellites.lv/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="lv_LV" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    body {
-      background-color: #ffffff;
-      font-family: 'Poppins', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      -webkit-font-smoothing: antialiased;
-    }
+    <link rel="preload" href="fonts/league-gothic-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/main.css" />
 
-    .spotify-container {
-      width: 100%;
-      max-width: 400px; /* Adjust this value to make it wider or narrower */
-    }
+    <!-- Grupas dati meklētājiem. Kad iznāk jauns albums, pievieno to arī šeit. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicGroup",
+        "name": "Satellites LV",
+        "alternateName": "The Satellites",
+        "url": "https://satellites.lv/",
+        "image": "https://satellites.lv/images/og.jpg",
+        "logo": "https://satellites.lv/images/logo.svg",
+        "foundingDate": "1996",
+        "foundingLocation": "Rīga, Latvija",
+        "genre": "Rock",
+        "member": [
+          {
+            "@type": "Person",
+            "name": "Jānis Žilde"
+          },
+          {
+            "@type": "Person",
+            "name": "Edgars Žilde"
+          },
+          {
+            "@type": "Person",
+            "name": "Mareks Ameriks"
+          },
+          {
+            "@type": "Person",
+            "name": "Andris Apīnis"
+          },
+          {
+            "@type": "Person",
+            "name": "Ervings Znotiņš"
+          }
+        ],
+        "sameAs": [
+          "https://lv.wikipedia.org/wiki/Satellites_LV",
+          "https://open.spotify.com/artist/1eq3oeTnt6mQ7kVCI5EVhG",
+          "https://music.apple.com/lv/artist/satellites-lv/561526577",
+          "https://www.instagram.com/satelliteslv/",
+          "https://www.facebook.com/satelliteslv"
+        ],
+        "album": [
+          {
+            "@type": "MusicAlbum",
+            "name": "Strāvojumi",
+            "datePublished": "2027"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Ego uguņo",
+            "datePublished": "2018",
+            "url": "https://open.spotify.com/album/6rXPMhG9HL1dkbQ8IHSg2b"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Varavīksnes galā",
+            "datePublished": "2017",
+            "url": "https://open.spotify.com/album/5CswiTYpAd7W6wbUbrtVqa"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Pagrīdē Remix",
+            "datePublished": "2012",
+            "url": "https://open.spotify.com/album/0XTe3inyy3N5sGVUqC1ebR"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Pagrīdē",
+            "datePublished": "2012",
+            "url": "https://open.spotify.com/album/6qg15ul5acp2BcTMfsld5B"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Vadu",
+            "datePublished": "2009",
+            "url": "https://open.spotify.com/album/3VO7GFtrtca9pFrc4BSO2D"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Bezvadu",
+            "datePublished": "2009",
+            "url": "https://open.spotify.com/album/3iOjdlSCzWMbvwdZYJOFnC"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Kind of Glue",
+            "datePublished": "2001",
+            "url": "https://open.spotify.com/album/4BIAKkMWQkWCzZt8euglcX"
+          },
+          {
+            "@type": "MusicAlbum",
+            "name": "Piens",
+            "datePublished": "1998",
+            "url": "https://open.spotify.com/album/7mKLJ8Xej1PK1mOBb4jUaJ"
+          }
+        ]
+      }
+    </script>
 
-    .spotify-container iframe {
-      width: 100%;
-      border-radius: 12px;
-      border: 0;
-    }
+    <!-- Secība ir svarīga: iestatījumi, saturs, palīgfunkcijas, lapas daļas, palaišana. js/lang-en.js ielādē lang.js, kad vajag. -->
+    <script defer src="js/config.js"></script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/core.js"></script>
+    <script defer src="js/consent.js"></script>
+    <script defer src="js/records.js"></script>
+    <script defer src="js/concerts.js"></script>
+    <script defer src="js/signup.js"></script>
+    <script defer src="js/gallery.js"></script>
+    <script defer src="js/shop.js"></script>
+    <script defer src="js/legal-lv.js"></script>
+    <script defer src="js/legal.js"></script>
+    <script defer src="js/lang.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <!-- Logo un izvēlne -->
+    <header class="site-header" id="sakums">
+      <h1>
+        <svg role="img" aria-label="Satellites LV" xmlns="http://www.w3.org/2000/svg" viewBox="4 4 1054 215">
+          <title>Satellites LV</title>
+          <path
+            id="logo-path"
+            fill-rule="evenodd"
+            d="M31.3 218.2C17.7 215.6 10.6 210.2 6.2 199.0C4.1 193.5 4.0 192.0 4.0 171.2C4.1 151.0 3.8 152.2 8.1 152.5C9.1 152.6 14.2 152.6 19.5 152.6L29.1 152.6L30.0 153.0C31.7 153.9 31.6 153.1 31.7 168.9C31.7 184.0 31.7 183.6 32.9 187.2C35.9 195.8 49.2 195.9 51.8 187.4C52.9 183.6 53.5 165.5 52.7 157.2C52.6 155.4 52.4 152.8 52.3 151.4C51.7 137.3 45.3 124.7 34.2 116.1C30.6 113.3 25.7 109.3 23.8 107.6C23.1 107.0 22.1 106.2 21.7 105.9C19.3 104.2 17.3 102.1 13.8 97.5C11.0 93.9 6.7 84.7 5.9 80.6C5.8 80.2 5.5 78.8 5.2 77.5C4.1 72.7 4.0 70.6 4.0 50.5L4.1 32.3L4.7 29.4C5.1 27.8 5.5 26.1 5.6 25.7C6.0 24.3 8.9 18.5 9.9 17.3C12.2 14.2 12.8 13.5 14.4 12.2C18.9 8.4 23.5 6.3 30.7 4.9L35.1 4.0L42.7 4.1C49.4 4.2 50.5 4.2 52.2 4.6C53.2 4.8 55.1 5.2 56.2 5.4C68.3 7.6 76.5 16.0 80.0 29.4L80.9 33.1L80.9 49.0L80.9 64.9L80.4 65.6C79.7 66.8 79.8 66.8 67.0 66.8C51.1 66.8 53.0 68.5 53.0 54.0C53.0 35.6 52.3 32.7 47.1 30.6L45.1 29.8L42.1 29.8C35.4 30.1 33.4 32.1 32.0 40.1C31.5 42.8 31.4 58.6 31.9 61.5C32.1 62.5 32.3 64.3 32.4 65.5C33.4 75.7 38.3 85.2 45.6 91.0C58.4 101.1 60.6 103.0 64.4 106.7C72.0 114.1 77.1 124.1 79.1 135.7C79.4 137.2 79.8 139.3 80.0 140.3C80.2 141.3 80.4 142.5 80.4 143.1C80.4 143.6 80.5 145.2 80.7 146.7C81.0 149.0 81.0 152.3 80.9 169.8L80.9 190.3L80.1 193.3C76.6 207.8 69.2 215.0 55.1 217.8C53.9 218.0 52.2 218.4 51.4 218.6C50.1 219.0 49.2 219.0 42.6 219.0L35.3 219.0L31.3 218.2ZM124.6 7.6L97.3 215.2L124.7 215.2L129.5 172.5L152.2 172.5L156.3 215.2L182.1 215.2L158.7 7.6ZM140.4 60.8L146.7 145.4L132.1 145.4ZM185.8 7.6L185.8 33.5L207.4 33.5L207.4 215.2L234.9 215.2L234.9 35.0L259.2 35.0L259.2 7.6ZM277.5 7.6L277.5 215.2L338.2 215.2L338.2 188.2L304.4 188.2L304.4 124.2L334.8 124.2L334.8 97.4L304.4 97.4L304.4 33.7L339.5 33.7L339.5 7.6ZM368.6 7.6L368.6 215.2L422.2 215.2L422.2 188.7L395.0 188.7L395.0 7.6ZM441.8 7.6L441.8 215.2L495.7 215.2L495.7 188.7L468.4 188.7L468.4 7.6ZM519.3 7.6L519.3 215.2L545.0 215.2L545.0 7.6ZM571.2 7.6L571.2 33.5L592.8 33.5L592.8 215.2L620.0 215.2L620.0 35.1L644.6 35.1L644.6 7.6ZM666.7 7.6L666.7 215.2L727.8 215.2L727.8 188.2L693.6 188.2L693.6 124.4L724.4 124.4L724.4 96.3L693.5 96.3L693.5 33.8L728.6 33.8L728.6 7.6ZM777.6 218.9C777.3 218.8 776.3 218.6 775.3 218.4C774.3 218.2 772.6 217.9 771.6 217.7C769.6 217.3 764.3 215.5 762.4 214.6C760.0 213.4 754.7 209.1 753.7 207.6C747.2 197.7 746.9 196.0 746.9 171.0C746.9 150.0 744.9 152.6 760.9 152.7C776.5 152.7 774.5 150.4 774.5 168.8L774.5 182.7L775.1 185.0C776.3 190.0 778.0 192.0 782.0 193.2C788.1 195.1 793.6 192.2 794.9 186.4C795.7 182.6 796.3 162.8 795.6 158.9C795.5 158.2 795.3 155.7 795.2 153.3C794.5 136.1 788.7 124.9 775.1 114.5C771.5 111.7 769.2 109.9 768.2 108.9C767.6 108.4 766.6 107.6 766.0 107.1C763.1 105.0 759.7 101.5 755.9 96.6C753.6 93.7 749.6 84.8 748.8 80.9C748.6 79.8 748.2 78.3 748.0 77.5C747.0 73.6 747.0 72.0 747.0 51.9C747.0 34.1 747.0 33.1 747.4 30.8C750.4 13.4 762.3 4.5 783.1 4.1C789.3 3.9 793.1 4.2 796.0 4.8C797.1 5.0 798.6 5.4 799.5 5.5C812.3 7.6 821.6 18.6 823.6 34.1C824.0 37.6 824.0 64.7 823.5 65.3C822.4 66.8 823.1 66.7 809.7 66.7C793.9 66.7 795.8 68.4 795.8 53.9C795.8 33.0 794.4 29.9 784.9 29.7C776.5 29.6 774.5 33.6 774.5 50.9C774.5 76.6 778.4 84.3 798.5 98.9C802.2 101.6 808.3 107.4 811.1 110.9C816.4 117.4 821.0 128.2 822.0 135.9C822.1 136.9 822.4 138.5 822.6 139.5C823.7 144.4 823.8 146.9 823.8 167.8C823.8 190.8 823.8 190.1 822.1 197.2C821.4 199.8 817.8 206.4 815.9 208.5C813.5 211.1 806.7 215.8 805.3 215.8C805.1 215.8 804.3 216.1 803.4 216.5C802.1 217.1 801.2 217.3 799.5 217.5C798.3 217.7 796.5 218.1 795.4 218.3C793.6 218.8 779.8 219.3 777.6 218.9ZM902.6 7.6L902.6 215.2L956.6 215.2L956.6 188.7L929.2 188.7L929.2 7.6ZM973.3 7.6L997.3 215.2L1029.6 215.2L1057.6 7.6L1028.4 7.6L1014.2 157.6L999.9 7.6Z"
+          /></svg
+        ><span>30 gadi</span>
+      </h1>
+      <nav aria-label="Sadaļas">
+        <div class="nav-group">
+          <a href="#albumi">Albumi</a> <a href="#singli">Singli</a> <a href="#koncerti">Koncerti</a>
+          <a href="#foto">Foto</a> <a href="#grupa">Grupa</a>
+        </div>
+        <div class="nav-group nav-shop">
+          <a href="#veikals">Veikals</a>
+          <button type="button" data-cart>Grozs <span class="cart-count">(0)</span></button>
+        </div>
+        <div class="nav-group nav-lang">
+          <button type="button" id="lang-switch" lang="en" aria-label="In English">EN</button>
+        </div>
+      </nav>
+    </header>
 
-    .coming-soon {
-      color: #000000;
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: normal;
-    }
-  </style>
-</head>
-<body>
+    <!-- Lapas saturs. Albumus, singlus, dziesmas, foto un preces ieliek skripti no js/data.js -->
+    <main>
+      <figure class="hero">
+        <img
+          src="images/hero.jpg"
+          srcset="images/hero-1024.jpg 1024w, images/hero.jpg 2048w"
+          sizes="max(100vw, 105vh)"
+          width="2048"
+          height="1445"
+          alt="Satellites LV seši dalībnieki pēc koncerta zem mīksto rotaļlietu griestiem AUDILLA studijā"
+          fetchpriority="high"
+        /><button class="hero-play" id="hero-play" type="button" aria-label="Atskaņot mūziku">
+          <svg class="icon-play" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0L18 10L0 20Z" /></svg
+          ><svg class="icon-stop" viewBox="0 0 18 20" aria-hidden="true"><path d="M0 1H18V19H0Z" /></svg
+          ><span class="wave" id="hero-wave" aria-hidden="true"></span>
+        </button>
+      </figure>
+      <section class="intro">
+        <div>
+          <p>
+            Rokgrupa no Rīgas. 1996. gadā sākām kā The Satellites, 1997. gadā “Nekad, nekad” kļuva par radio hitu, un
+            tajā pašā vasarā uzvarējām “Liepājas Dzintarā”.
+          </p>
+          <p>Šeit ir trīsdesmit gadu arhīvs: ieraksti, koncerti un foto.</p>
+        </div>
+        <div>
+          <h3>Strāvojumi<span>2027. gada pavasarī</span></h3>
+          <p class="intro-news">
+            Astotais studijas albums jau ir ierakstīts. Pirms tā dzirdams singls
+            <a href="#singli">“Redzes lokā”</a> kopā ar Alisi Golovacku.
+          </p>
+        </div>
+      </section>
 
-  <div class="spotify-container">
-    <iframe 
-      data-testid="embed-iframe" 
-      src="https://open.spotify.com/embed/album/6PlY05k9lYs2OPfkLKKcEp?utm_source=generator&si=2f653675d7cc4cb9" 
-      height="352" 
-      allowfullscreen="" 
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-      loading="lazy">
-    </iframe>
-  </div>
+      <!-- Albumi (js/records.js) -->
+      <section id="albumi">
+        <h2>Albumi<span>1998–2027</span></h2>
+        <div class="covers" id="albums-grid"></div>
+      </section>
+      <section id="singli">
+        <h2>Singli un EP<span>1997–2026</span></h2>
+        <div class="covers covers--small" id="singles-grid"></div>
+      </section>
 
-</body>
+      <!-- Koncerti un video (js/concerts.js) -->
+      <section id="koncerti">
+        <h2>Koncerti</h2>
+        <h3 class="subhead" id="upcoming-title">Gaidāmie koncerti</h3>
+        <div class="upcoming" id="upcoming"></div>
+        <h3 class="subhead">AUDILLA Sessions, 2026</h3>
+        <div class="concert">
+          <div>
+            <a class="video" id="video" href="https://www.youtube.com/watch?v=UKiNQzxFMz4&t=93s"
+              ><img
+                src="images/video.jpg"
+                width="1106"
+                height="619"
+                alt="Koncerta video pirmais kadrs"
+                loading="lazy"
+              /><span>Skatīties YouTube, 41 min</span></a
+            >
+            <p class="concert-text">
+              AUDILLA Sessions x LMT, 2026. gada ziema. Pusakustisks koncerts ar īpaši tam veidotiem aranžējumiem.
+            </p>
+            <p class="note concert-crew">
+              Jānis Žilde, Edgars Žilde, Mareks Ameriks, Jānis Ruņģis, Andris Apīnis, Ervings Znotiņš. Skaņa: Kārlis
+              Zvejnieks. Kamera: Arvis Belovs, Didzis Eglītis. Montāža: Didzis Eglītis.
+            </p>
+          </div>
+          <div>
+            <h3 class="subhead" id="setlist-title">Koncertā atskaņotās dziesmas</h3>
+            <ol class="rows" id="setlist" aria-labelledby="setlist-title"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pieteikšanās jaunumiem (js/signup.js) -->
+      <section id="jaunumi" aria-labelledby="signup-title">
+        <div>
+          <h2 id="signup-title">Gribi uz koncertu?<span>Atstāj e-pasta adresi</span></h2>
+          <p>
+            Pievieno adresi mūsu kontaktiem, un uzrakstīsim, kad būs zināms nākamais koncerts vai iznāks jauns ieraksts.
+          </p>
+        </div>
+        <form id="signup-form" name="jaunumi" method="post" novalidate>
+          <input type="hidden" name="valoda" value="lv" /> <label for="signup-email">Tava e-pasta adrese</label>
+          <div class="field">
+            <input
+              id="signup-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="tavs@epasts.lv"
+              required
+              aria-describedby="signup-status"
+            /><button type="submit">
+              Pieteikties<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
+            </button>
+          </div>
+          <label class="agree"
+            ><input id="signup-agree" name="piekritu" type="checkbox" value="ja" required /><span
+              >Piekrītu saņemt Satellites LV jaunumus <span class="nowrap">e-pastā.</span></span
+            ></label
+          >
+          <p class="honeypot" aria-hidden="true"><input name="web" tabindex="-1" autocomplete="off" /></p>
+          <p class="note">
+            Adresi izmantosim tikai grupas jaunumiem. Atteikties vari jebkurā laikā.
+            <a href="#privatums">Privātuma politika</a>
+          </p>
+          <p id="signup-status" role="status"></p>
+        </form>
+      </section>
+
+      <!-- Fotoarhīvs (js/gallery.js) -->
+      <section id="foto">
+        <h2>Fotoarhīvs<span>1996–2026</span></h2>
+        <div class="gallery-years" id="gallery-years"></div>
+        <div class="gallery" id="gallery" tabindex="0" aria-label="Foto"></div>
+        <div class="gallery-nav">
+          <button type="button" id="gallery-prev" aria-label="Iepriekšējā fotogrāfija">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6" /></svg></button
+          ><button type="button" id="gallery-next" aria-label="Nākamā fotogrāfija">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Grupa -->
+      <section id="grupa">
+        <h2>Grupa<span>kopš 1996</span></h2>
+        <div class="band">
+          <div class="band-members">
+            <h3>Dalībnieki</h3>
+            <p>
+              Jānis Žilde, vokāls, ģitāra<br />Edgars Žilde, vokāls, taustiņi<br />Mareks Ameriks, bungas<br />Andris
+              Apīnis, basģitāra<br />Ervings Znotiņš, taustiņi
+            </p>
+            <h3>Vēsturiskie dalībnieki</h3>
+            <p>Uldis Zariņš, bungas<br />Toms Ostrovskis, bass</p>
+          </div>
+          <div>
+            <h3>Balvas</h3>
+            <ul class="rows awards">
+              <li><span>1997</span><b>“Liepājas Dzintars”, Grand Prix</b></li>
+              <li><span>2010</span><b>“Zelta mikrofons”, labākais roka albums, “Vadu”</b></li>
+              <li><span>2010</span><b>“Zelta mikrofons”, labākais video, “Pirmais” (Mārtiņš Grauds)</b></li>
+              <li><span>2013</span><b>“Zelta mikrofons”, labākais alternatīvās mūzikas albums, “Pagrīdē”</b></li>
+              <li><span>2017</span><b>“Austras balva”, gada labākais Latvijas albums, “Varavīksnes galā”</b></li>
+              <li>
+                <span>2018</span
+                ><b>“Zelta mikrofons”, labākais indie vai alternatīvās mūzikas albums, “Varavīksnes galā”</b>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Veikals (js/shop.js) -->
+      <section id="veikals">
+        <h2>Veikals<span>CD, vinils, apģērbs</span></h2>
+        <div class="tabs" id="shop-tabs" role="group" aria-label="Preču iedaļas"></div>
+        <div class="shop" id="shop-items"></div>
+        <p class="note">Preces un cenas ir paraugi.</p>
+      </section>
+    </main>
+
+    <!-- Kājene -->
+    <footer>
+      <div class="footer-grid">
+        <a href="#sakums" aria-label="Satellites LV, 30 gadi, uz lapas sākumu"
+          ><svg viewBox="4 4 1054 215" aria-hidden="true"><use href="#logo-path" /></svg
+          ><span aria-hidden="true">30 gadi</span></a
+        >
+        <div>
+          <h3>Lapā</h3>
+          <ul>
+            <li><a href="#albumi">Albumi</a></li>
+            <li><a href="#singli">Singli</a></li>
+            <li><a href="#koncerti">Koncerti</a></li>
+            <li><a href="#foto">Foto</a></li>
+            <li><a href="#grupa">Grupa</a></li>
+            <li><a href="#veikals">Veikals</a></li>
+            <li><a href="#jaunumi">Jaunumi e-pastā</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Klausīties</h3>
+          <ul>
+            <li><a href="https://open.spotify.com/artist/1eq3oeTnt6mQ7kVCI5EVhG">Spotify</a></li>
+            <li><a href="https://music.apple.com/lv/artist/satellites-lv/561526577">Apple Music</a></li>
+            <li><a href="https://music.youtube.com/channel/UCsJxy0gGVaSA2jDua1Oj-Xg">YouTube Music</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Sekot</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/satelliteslv/">Instagram</a></li>
+            <li><a href="https://www.facebook.com/satelliteslv">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom note">
+        <p>© 2026 Satellites LV. Visas tiesības aizsargātas.</p>
+        <ul class="legal-links">
+          <li><a href="#privatums">Privātuma politika</a></li>
+          <li><a href="#sikdatnes">Sīkdatnes</a></li>
+          <li><a href="#noteikumi">Pirkuma noteikumi</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- Sīkdatņu josla (js/consent.js) -->
+    <div id="cookies" role="region" aria-label="Sīkdatņu izvēle" hidden>
+      <p>
+        YouTube un Spotify atskaņotāji tavā ierīcē var saglabāt sīkdatnes. Vai atļaut tos šajā lapā?
+        <a href="#sikdatnes">Vairāk par sīkdatnēm</a>
+      </p>
+      <div>
+        <button type="button" data-consent="ja">Atļaut</button><button type="button" data-consent="ne">Neatļaut</button>
+      </div>
+    </div>
+    <button class="to-top is-hidden" id="to-top" type="button" aria-label="Uz lapas augšu">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6" /></svg>
+    </button>
+
+    <!-- Uznirstošie logi: saturu ieliek skripti -->
+    <dialog id="product-dialog" aria-label="Prece" tabindex="-1" autofocus></dialog>
+    <dialog id="cart-dialog" aria-label="Grozs" tabindex="-1" autofocus></dialog>
+    <dialog id="legal-dialog" aria-labelledby="legal-title" tabindex="-1">
+      <div class="dialog-bar"><button type="button" id="legal-close">Aizvērt</button></div>
+      <div class="legal-text" id="legal-content"></div>
+    </dialog>
+    <dialog id="record-dialog" aria-label="Ieraksts">
+      <div class="dialog-bar">
+        <button type="button" id="record-prev">Iepriekšējais</button
+        ><button type="button" id="record-next">Nākamais</button
+        ><button type="button" id="record-close">Aizvērt</button>
+      </div>
+      <div id="record-content"></div>
+    </dialog>
+
+    <noscript><p class="noscript">Lai redzētu albumus, foto un veikalu, ieslēdz pārlūkā JavaScript.</p></noscript>
+  </body>
 </html>
