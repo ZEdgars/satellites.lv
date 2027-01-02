@@ -73,6 +73,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.record-head .buy {
+  display: inline-flex;
+  width: auto;
+  min-height: 48px;
+  margin: 8px 10px 0 0;
+}
 .record-head p:last-child {
   margin-bottom: 0;
 }

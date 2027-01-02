@@ -223,4 +223,18 @@
 
   renderShelf('');
   showCount();
+
+  /* Albuma logam: kādos formātos ierakstu var nopirkt. */
+  const FORMATS = { cd: 'CD', vinyl: 'vinilu' };
+  const offers = (recordId) =>
+    goods
+      .filter((p) => p.record === recordId)
+      .map((p) => ({
+        id: p.id,
+        format: FORMATS[p.category],
+        price: euro(p.price),
+        available: p.options.some((o) => !isSoldOut(p, o)),
+      }));
+
+  SLV.shop = { offers, open: openProduct };
 })();

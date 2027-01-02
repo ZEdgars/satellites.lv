@@ -37,10 +37,19 @@
     return `<a class="player" href="https://open.spotify.com/album/${r.spotify}"><img src="${image(`covers/small/${r.id}.jpg`)}" width="120" height="120" alt=""><span><span class="display">${r.title}</span><span class="note">Satellites LV</span><span class="player-link"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0L18 10L0 20Z"/></svg>Klausīties Spotify</span></span></a>`;
   }
 
+  /* Ja albums ir veikalā, poga atver preces logu virs albuma; to aizverot, apmeklētājs ir atpakaļ albumā. */
+  const buy = (r) =>
+    (SLV.shop?.offers(r.id) || [])
+      .map(
+        (p) =>
+          `<button type="button" class="button buy" data-buy="${p.id}"${p.available ? '' : ' disabled'}>${p.available ? `Iegādāties ${p.format}, ${p.price}` : 'Izpārdots'}</button>`,
+      )
+      .join('');
+
   function render() {
     const r = albums[current];
     $('record-content').innerHTML = `<div class="record">
-      <div class="record-head">${cover(r, '280px')}<div><h2>${r.title}<span>${r.year}</span></h2><p class="note">${summary(r)}</p>${r.about.map((p) => `<p>${p}</p>`).join('')}</div></div>
+      <div class="record-head">${cover(r, '280px')}<div><h2>${r.title}<span>${r.year}</span></h2><p class="note">${summary(r)}</p>${r.about.map((p) => `<p>${p}</p>`).join('')}${buy(r)}</div></div>
       ${r.credits ? credits(r.credits) : ''}
       ${r.songs.length ? songs(r.songs) : ''}
       ${r.spotify ? player(r) : ''}
@@ -53,6 +62,7 @@
   function open(id) {
     const i = albums.findIndex((r) => r.id === id);
     if (i < 0) return false;
+    if (dialog.open && i === current) return true;
     current = i;
     render();
     if (!dialog.open) dialog.showModal();
@@ -60,22 +70,15 @@
     return true;
   }
 
-  function step(by) {
-    current = (current + by + albums.length) % albums.length;
-    render();
-  }
-
   $('albums-grid').addEventListener('click', (e) => {
     const button = e.target.closest('[data-album]');
     if (button) open(button.dataset.album);
   });
-  $('record-prev').addEventListener('click', () => step(-1));
-  $('record-next').addEventListener('click', () => step(1));
   $('record-close').addEventListener('click', () => dialog.close());
   closeOnBackdrop(dialog);
-  dialog.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') step(-1);
-    if (e.key === 'ArrowRight') step(1);
+  dialog.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-buy]');
+    if (button) SLV.shop.open(button.dataset.buy);
   });
   dialog.addEventListener('close', () => {
     $('record-content').innerHTML = '';

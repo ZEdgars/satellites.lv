@@ -16,6 +16,7 @@
 
   /* Teksti ar mainīgām daļām: skaitļi, cenas, nosaukumi. */
   const PATTERNS = [
+    [/^Iegādāties (.+), (\d+,\d\d €)$/, (m) => `Buy ${translate(m[1])}, ${price(m[2])}`],
     [/^(.+), vāciņš$/, (m) => `${m[1]}, cover`],
     [/^(.+), (\d+,\d\d €), atvērt preci$/, (m) => `${translate(m[1])}, ${price(m[2])}, open item`],
     [/^Izņemt no groza: (.+)$/, (m) => `Remove from cart: ${translate(m[1])}`],
