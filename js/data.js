@@ -601,9 +601,10 @@ SLV.data = {
     { file: '2026-audilla-sessions', year: 2026, ratio: 1.41, title: 'AUDILLA Sessions', note: '2026' },
   ],
 
-  /* Veikals. id: preces kods (nemaini, to izmantos arī Stripe); category: 'cd', 'vinyl' vai 'clothing';
-     record: ieraksta id, no kura ņemt vāciņu, vai drawing: 'tshirt' / 'tote'; price: eiro;
-     options: formāts vai izmēri; soldOut: izpārdotie, piemēram ['M']. */
+  /* Veikals. id: preces kods (nemaini, to izmantos arī Stripe); category: 'cd', 'vinyl' vai 'accessories';
+     record: ieraksta id, no kura ņemt vāciņu, vai photo: fails mapē images/shop/; price: eiro;
+     options: formāts vai izmēri; soldOut: izpārdotie, piemēram ['M'].
+     Kamēr iedaļā nav nevienas preces, tajā redzams “Drīzumā”. */
   goods: [
     {
       id: 'cd-svetdienas-svarki',
@@ -617,24 +618,14 @@ SLV.data = {
         '30 gadu jubilejas gada EP. Dziesmas: “Svētdienas svārki”, “Savaldi to”, “Asaras”, “Tu vari savu ceļu iet”. Izdots 200 eksemplāros.',
     },
     {
-      id: 'lp-stravojumi',
-      category: 'vinyl',
-      record: 'stravojumi',
-      title: 'Strāvojumi',
-      price: 25,
-      options: ['LP'],
+      id: 'cd-ego-uguno',
+      category: 'cd',
+      record: 'ego-uguno',
+      title: 'Ego uguņo',
+      price: 10,
+      options: ['CD'],
       soldOut: [],
-      about: 'Astotais studijas albums. Gaidāms 2027. gada pavasarī.',
-    },
-    {
-      id: 't-krekls-logo',
-      category: 'clothing',
-      drawing: 'tshirt',
-      title: 'T-krekls ar logo',
-      price: 25,
-      options: ['S', 'M', 'L', 'XL'],
-      soldOut: [],
-      about: 'Tumši zils T-krekls ar baltu Satellites LV logo.',
+      about: '2018. gada albums ar B pusēm un retumiem no 2007. līdz 2017. gadam.',
     },
     {
       id: 'cd-varaviksnes-gala',
@@ -647,24 +638,14 @@ SLV.data = {
       about: '2017. gada studijas albums. “Austras balva” kā gada labākajam Latvijas albumam.',
     },
     {
-      id: 'lp-pagride',
-      category: 'vinyl',
+      id: 'cd-pagride',
+      category: 'cd',
       record: 'pagride',
       title: 'Pagrīdē',
-      price: 25,
-      options: ['LP'],
+      price: 10,
+      options: ['CD'],
       soldOut: [],
       about: '2012. gada studijas albums. “Zelta mikrofons” kā labākajam alternatīvās mūzikas albumam.',
-    },
-    {
-      id: 'soma-logo',
-      category: 'clothing',
-      drawing: 'tote',
-      title: 'Auduma soma ar logo',
-      price: 15,
-      options: ['Viens izmērs'],
-      soldOut: [],
-      about: 'Gaiša auduma soma ar tumši zilu Satellites LV logo.',
     },
   ],
 };

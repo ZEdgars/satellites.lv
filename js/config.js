@@ -8,6 +8,9 @@ SLV.config = {
   /* Piegāde Latvijā, eiro par sūtījumu. */
   delivery: 3,
 
+  /* GOOGLE ANALYTICS: satellites.lv mērījumu ID, piemēram, 'G-XXXXXXXXXX'. Kamēr tukšs, statistikas nav. */
+  gaId: '',
+
   /* E-PASTI: jaunumu servisa (piemēram, MailerLite) formas adrese. Kamēr tukšs, lapa pasaka, ka adrese nav saglabāta. */
   signupUrl: '',
 

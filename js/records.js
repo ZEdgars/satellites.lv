@@ -56,6 +56,7 @@
     current = i;
     render();
     if (!dialog.open) dialog.showModal();
+    SLV.track('album_open', { album: albums[i].title });
     return true;
   }
 

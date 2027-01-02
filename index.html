@@ -140,6 +140,7 @@
     <script defer src="js/data.js"></script>
     <script defer src="js/core.js"></script>
     <script defer src="js/consent.js"></script>
+    <script defer src="js/analytics.js"></script>
     <script defer src="js/records.js"></script>
     <script defer src="js/concerts.js"></script>
     <script defer src="js/signup.js"></script>
@@ -338,10 +339,10 @@
 
       <!-- Veikals (js/shop.js) -->
       <section id="veikals">
-        <h2>Veikals<span>CD, vinils, apģērbs</span></h2>
+        <h2>Veikals<span>CD, vinils, aksesuāri</span></h2>
         <div class="tabs" id="shop-tabs" role="group" aria-label="Preču iedaļas"></div>
         <div class="shop" id="shop-items"></div>
-        <p class="note">Preces un cenas ir paraugi.</p>
+        <p class="note">Cenas vēl tiks precizētas.</p>
       </section>
     </main>
 
@@ -393,11 +394,15 @@
     <!-- Sīkdatņu josla (js/consent.js) -->
     <div id="cookies" role="region" aria-label="Sīkdatņu izvēle" hidden>
       <p>
-        YouTube un Spotify atskaņotāji tavā ierīcē var saglabāt sīkdatnes. Vai atļaut tos šajā lapā?
+        YouTube un Spotify atskaņotāji tavā ierīcē var saglabāt sīkdatnes.
+        <span data-statistics>Google Analytics palīdz mums saprast, kā lapu izmanto.</span>
+        <span>Vai atļaut tos šajā lapā?</span>
         <a href="#sikdatnes">Vairāk par sīkdatnēm</a>
       </p>
       <div>
-        <button type="button" data-consent="ja">Atļaut</button><button type="button" data-consent="ne">Neatļaut</button>
+        <button type="button" data-consent="viss" data-statistics>Atļaut visu</button
+        ><button type="button" data-consent="atskanotaji">Tikai atskaņotājus</button
+        ><button type="button" data-consent="ne">Neatļaut</button>
       </div>
     </div>
     <button class="to-top is-hidden" id="to-top" type="button" aria-label="Uz lapas augšu">

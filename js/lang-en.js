@@ -79,15 +79,14 @@ SLV.en = {
       '“Austras balva” (Austra Award), best Latvian album of the year, “Varavīksnes galā”',
     '“Zelta mikrofons”, labākais indie vai alternatīvās mūzikas albums, “Varavīksnes galā”':
       '“Zelta mikrofons”, best indie or alternative album, “Varavīksnes galā”',
-    'CD, vinils, apģērbs': 'CDs, vinyl, clothing',
+    'CD, vinils, aksesuāri': 'CDs, vinyl, accessories',
     'Preču iedaļas': 'Shop categories',
     'Visas preces': 'All items',
     Vinils: 'Vinyl',
-    Apģērbs: 'Clothing',
-    'T-krekls ar logo': 'Logo T-shirt',
-    'Auduma soma ar logo': 'Logo tote bag',
+    Aksesuāri: 'Accessories',
+    Drīzumā: 'Coming soon',
     'Viens izmērs': 'One size',
-    'Preces un cenas ir paraugi.': 'Items and prices are samples.',
+    'Cenas vēl tiks precizētas.': 'Prices are still to be confirmed.',
     'Satellites LV, 30 gadi, uz lapas sākumu': 'Satellites LV, 30 years, back to the start of the page',
     Lapā: 'On this page',
     'Jaunumi e-pastā': 'News by email',
@@ -97,8 +96,13 @@ SLV.en = {
     Sīkdatnes: 'Cookies',
     'Pirkuma noteikumi': 'Terms of sale',
     'Sīkdatņu izvēle': 'Cookie choice',
-    'YouTube un Spotify atskaņotāji tavā ierīcē var saglabāt sīkdatnes. Vai atļaut tos šajā lapā?':
-      'YouTube and Spotify players may store cookies on your device. Allow them on this page?',
+    'YouTube un Spotify atskaņotāji tavā ierīcē var saglabāt sīkdatnes.':
+      'YouTube and Spotify players may store cookies on your device.',
+    'Google Analytics palīdz mums saprast, kā lapu izmanto.':
+      'Google Analytics helps us understand how the site is used.',
+    'Vai atļaut tos šajā lapā?': 'Allow them on this page?',
+    'Atļaut visu': 'Allow all',
+    'Tikai atskaņotājus': 'Players only',
     'Vairāk par sīkdatnēm': 'More about cookies',
     Atļaut: 'Allow',
     Neatļaut: 'Don’t allow',
@@ -180,12 +184,12 @@ SLV.en = {
     'Apmaksu neizdevās atvērt. Mēģini vēlreiz.': 'Could not open the payment page. Please try again.',
     'Astotais studijas albums. Gaidāms 2027. gada pavasarī.': 'Eighth studio album. Due in spring 2027.',
     'Dziesmas un autori': 'Songs and credits',
-    'Tumši zils T-krekls ar baltu Satellites LV logo.': 'Dark blue T-shirt with a white Satellites LV logo.',
+    '2018. gada albums ar B pusēm un retumiem no 2007. līdz 2017. gadam.':
+      '2018 album of B-sides and rarities from 2007 to 2017.',
     '2017. gada studijas albums. “Austras balva” kā gada labākajam Latvijas albumam.':
       '2017 studio album. “Austras balva” for best Latvian album of the year.',
     '2012. gada studijas albums. “Zelta mikrofons” kā labākajam alternatīvās mūzikas albumam.':
       '2012 studio album. “Zelta mikrofons” for best alternative album.',
-    'Gaiša auduma soma ar tumši zilu Satellites LV logo.': 'Light tote bag with a dark blue Satellites LV logo.',
     'Grozs ir tukšs.': 'Your cart is empty.',
     Izņemt: 'Remove',
     Preces: 'Items',
@@ -253,6 +257,11 @@ SLV.legalText.en = (function () {
   const contact = () =>
     `${owner('name', 'name')}, registration number ${owner('reg', 'number')}, address: ${owner('address', 'address')}, email: ${owner('mail', 'email address')}, phone: ${owner('phone', 'phone')}`;
 
+  const statistics = () =>
+    SLV.config.gaId
+      ? '</p><p>If you allow it, we use Google Analytics to understand how many people visit the site and what they look at. Google receives a random visitor number, data about the device and browser, an approximate location and what was opened on the site. We do not use this data for advertising. The legal basis is your consent, which you can withdraw under <a href="#sikdatnes">Cookies</a>. Google Analytics keeps data linked to the visitor number for no longer than 14 months.'
+      : 'We do not collect visitor statistics.';
+
   return {
     privatums: [
       'Privacy policy',
@@ -260,16 +269,16 @@ SLV.legalText.en = (function () {
 <h3>Who is responsible</h3><p>The data controller is ${contact()}.</p>
 <h3>News by email</h3><p>If you sign up for news, we keep your email address and a record that you agreed. We use them only for band news. The legal basis is your consent. We keep the data until you unsubscribe, which you can do at any time with the link in each email or by writing to us. Emails are sent by ${owner('news', 'newsletter service')}.</p>
 <h3>Purchases</h3><p>To fulfil an order we use your name, delivery address, email address, phone number and details of the purchase. The legal basis is our contract with you and the legal requirements for accounting. We keep purchase records for as long as accounting law requires.</p><p>Payments are processed by Stripe. We never see or store your full card number. We pass the data needed for delivery to the carrier: ${owner('carrier', 'carrier')}.</p><p>If you withdraw from a purchase, we use the details in the withdrawal form to process and confirm it.</p>
-<h3>Visiting the site</h3><p>The site is hosted by ${owner('host', 'hosting provider')}. For security and operation, its servers may briefly log your IP address, browser type and time of visit. The legal basis is our legitimate interest in running a secure site. We do not collect visitor statistics.</p><p>We load the YouTube and Spotify players only if you allow it. Those companies then receive your IP address and data about your device and process them under their own terms. Read more under <a href="#sikdatnes">Cookies</a>.</p>
+<h3>Visiting the site</h3><p>The site is hosted by ${owner('host', 'hosting provider')}. For security and operation, its servers may briefly log your IP address, browser type and time of visit. The legal basis is our legitimate interest in running a secure site. ${statistics()}</p><p>We load the YouTube and Spotify players only if you allow it. Those companies then receive your IP address and data about your device and process them under their own terms. Read more under <a href="#sikdatnes">Cookies</a>.</p>
 <h3>Transfers outside the European Union</h3><p>Some service providers may also process data outside the European Union. This is done on the basis of a European Commission adequacy decision or standard contractual clauses.</p>
 <h3>Your rights</h3><p>You can ask us to provide, correct, delete or transfer your data, restrict or object to its use, and withdraw your consent. Withdrawing consent does not affect what was done with the data before. Write to ${owner('mail', 'email address')} and we will reply within a month.</p><p>If you think your data has been misused, you can complain to the Data State Inspectorate of Latvia: Elijas iela 17, Riga, LV-1050, <a href="mailto:pasts@dvi.gov.lv">pasts@dvi.gov.lv</a>.</p>`,
     ],
     sikdatnes: [
       'Cookies',
-      () => `<p>Cookies and similar browser storage let the site remember your choices. We do not use advertising or statistics cookies.</p>
-<h3>Always</h3><ul><li><b>slv-grozs</b> remembers what is in your cart. It stays in your browser until you empty the cart or clear your browser data.</li><li><b>slv-sikdatnes</b> remembers your choice about the players. It stays until you clear your browser data.</li><li><b>slv-valoda</b> remembers the language you chose. It stays until you clear your browser data.</li></ul><p>The site needs these to work, so we do not ask for consent.</p>
-<h3>Only with your permission</h3><ul><li><b>YouTube</b> player for the concert video. <a href="https://policies.google.com/privacy">Google privacy policy</a></li><li><b>Spotify</b> player in the album windows. <a href="https://www.spotify.com/legal/privacy-policy/">Spotify privacy policy</a></li></ul><p>When a player loads, these companies may store their own cookies. If you do not allow them, links stay in place of the players.</p>
-<h3>Your choice</h3><p>${{ ja: 'Players are currently allowed.', ne: 'Players are currently not allowed.' }[SLV.consent.choice] || 'You have not chosen yet.'}</p><p><button type="button" class="link-button" data-ask-consent>Change my choice</button></p>`,
+      () => `<p>Cookies and similar browser storage let the site remember your choices. We do not use advertising ${SLV.config.gaId ? '' : 'or statistics '}cookies.</p>
+<h3>Always</h3><ul><li><b>slv-grozs</b> remembers what is in your cart. It stays in your browser until you empty the cart or clear your browser data.</li><li><b>slv-sikdatnes</b> remembers your choice about cookies. It stays until you clear your browser data.</li><li><b>slv-valoda</b> remembers the language you chose. It stays until you clear your browser data.</li></ul><p>The site needs these to work, so we do not ask for consent.</p>
+<h3>Only with your permission</h3><ul><li><b>YouTube</b> player for the concert video. <a href="https://policies.google.com/privacy">Google privacy policy</a></li><li><b>Spotify</b> player in the album windows. <a href="https://www.spotify.com/legal/privacy-policy/">Spotify privacy policy</a></li>${SLV.config.gaId ? '<li><b>Google Analytics</b> for visitor statistics: cookies with names starting with _ga. They stay for up to two years or until you withdraw permission. <a href="https://policies.google.com/privacy">Google privacy policy</a></li>' : ''}</ul><p>When a player loads, these companies may store their own cookies. If you do not allow them, links stay in place of the players.</p>
+<h3>Your choice</h3><p>${{ viss: 'Players and statistics are currently allowed.', atskanotaji: 'Only players are currently allowed.', ne: 'None of these are currently allowed.' }[SLV.consent.choice] || 'You have not chosen yet.'}</p><p><button type="button" class="link-button" data-ask-consent>Change my choice</button></p>`,
     ],
     noteikumi: [
       'Terms of sale',

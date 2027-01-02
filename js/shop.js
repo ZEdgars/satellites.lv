@@ -1,6 +1,6 @@
 /* Veikals: plaukts, preces logs un grozs. */
 (function () {
-  const { $, store, cover, euro, closeOnBackdrop, records, config } = SLV;
+  const { $, store, image, cover, euro, closeOnBackdrop, records, config } = SLV;
   const { goods } = SLV.data;
 
   if (!config.showShop) {
@@ -10,7 +10,7 @@
     return;
   }
 
-  const CATEGORIES = { cd: 'CD', vinyl: 'Vinils', clothing: 'Apģērbs' };
+  const CATEGORIES = { cd: 'CD', vinyl: 'Vinils', accessories: 'Aksesuāri' };
   const MAX = 10; // vienas preces skaits grozā
   const KEY = 'slv-grozs';
   const productDialog = $('product-dialog');
@@ -22,19 +22,12 @@
   const CLOSE = `<button type="button" class="close" data-close aria-label="Aizvērt">${icon('M4 4l12 12M16 4L4 16')}</button>`;
   const BAG = icon('M3.5 6h13v11.5h-13zM6.8 9V5.5a3.2 3.2 0 0 1 6.4 0V9', 'icon-bag');
 
-  /* Zīmējumi precēm, kurām vēl nav fotogrāfijas. */
-  const DRAWINGS = {
-    tshirt:
-      '<svg viewBox="0 0 400 400" aria-hidden="true"><path d="M142 62C160 86 240 86 258 62L304 78L380 152L334 200L306 176L308 352Q200 362 92 352L94 176L66 200L20 152L96 78Z" fill="#1d2a4a"/><path d="M142 62C160 86 240 86 258 62L250 59C234 76 166 76 150 59Z" fill="#2f3f68"/><path d="M94 176L100 126M306 176L300 126M112 350Q122 290 110 236M290 350Q280 300 291 246" stroke="#131d36" stroke-width="3" fill="none" stroke-linecap="round"/><use href="#logo-path" fill="#fff" transform="translate(118 142) scale(.155)"/></svg>',
-    tote: '<svg viewBox="0 0 400 400" aria-hidden="true"><path d="M146 168C140 20 260 20 254 168" stroke="#cfc8b8" stroke-width="13" fill="none"/><path d="M92 146H308L318 366Q200 376 82 366Z" fill="#ece7db"/><path d="M92 146H308L309 160H91Z" fill="#dcd5c5"/><path d="M146 146V178M254 146V178" stroke="#dcd5c5" stroke-width="13"/><path d="M112 362Q120 300 106 220M292 364Q284 310 295 250" stroke="#d6cfbe" stroke-width="3" fill="none" stroke-linecap="round"/><use href="#logo-path" fill="#1d2a4a" transform="translate(116 238) scale(.158)"/></svg>',
-  };
-
   const find = (id) => goods.find((p) => p.id === id);
   const isSoldOut = (p, option) => p.soldOut.includes(option);
   const note = config.checkoutUrl ? 'Apmaksa notiks Stripe lapā.' : 'Apmaksa vēl nav pieslēgta.';
 
   function art(p) {
-    if (p.drawing) return DRAWINGS[p.drawing];
+    if (p.photo) return `<img src="${image(`shop/${p.photo}`)}" alt="${p.title}" loading="lazy">`;
     const sleeve = cover(records.find(p.record), '(max-width: 760px) 35vw, 23vw');
     return p.category === 'cd' ? `<span class="cd">${sleeve}</span>` : `<span class="lp"><i></i>${sleeve}</span>`;
   }
@@ -49,19 +42,28 @@
   /* ---- Plaukts ---- */
   function renderShelf(category) {
     const list = goods.filter((p) => !category || p.category === category);
+    const empty = Object.keys(CATEGORIES).filter(
+      (id) => (!category || id === category) && !goods.some((p) => p.category === id),
+    );
+    const status = list.length ? `${list.length} preces` : 'Drīzumā';
     $('shop-tabs').innerHTML =
       Object.entries({ '': 'Visas preces', ...CATEGORIES })
         .map(
           ([id, title]) =>
             `<button type="button" data-category="${id}" aria-pressed="${id === category}">${title}</button>`,
         )
-        .join('') + `<span class="note" aria-live="polite">${list.length} preces</span>`;
+        .join('') + `<span class="note" aria-live="polite">${status}</span>`;
     $('shop-items').innerHTML = list
       .map(
         (p) =>
           `<div><button type="button" class="product-art" data-product="${p.id}" aria-label="${p.title}, ${euro(p.price)}, atvērt preci">${art(p)}<span class="product-plus" aria-hidden="true">${icon('M10 3v14M3 10h14')}</span></button><div class="product-name"><b>${p.title}</b><span>${euro(p.price)}</span></div><ul class="chips">${p.options
             .map((o) => (isSoldOut(p, o) ? `<li class="sold-out">${o} <small>izpārdots</small></li>` : `<li>${o}</li>`))
             .join('')}</ul></div>`,
+      )
+      .concat(
+        empty.map(
+          (id) => `<div class="coming-soon"><span class="display">${CATEGORIES[id]}</span><span>Drīzumā</span></div>`,
+        ),
       )
       .join('');
   }
@@ -88,7 +90,7 @@
       <p class="note">${CATEGORIES[p.category]}</p><h2>${p.title}</h2><p class="price">${euro(p.price)}</p>
       <p class="note">Piegāde Latvijā, ${euro(config.delivery)} par sūtījumu.</p>
       <p class="product-text">${p.about}${records.isAlbum(p.record) ? ` <a href="#${p.record}" data-record="${p.record}">Dziesmas un autori</a>` : ''}</p>
-      <p id="options-label">${p.category === 'clothing' ? 'Izmērs' : 'Formāts'}</p>
+      <p id="options-label">${p.category === 'accessories' ? 'Izmērs' : 'Formāts'}</p>
       <div class="options" role="group" aria-labelledby="options-label">${p.options
         .map(
           (o) =>
@@ -162,7 +164,7 @@
 
   function cartLine(line, i) {
     const p = find(line.id);
-    const detail = p.category === 'clothing' ? line.option : CATEGORIES[p.category];
+    const detail = p.category === 'accessories' ? line.option : CATEGORIES[p.category];
     return `<li><span class="product-art">${art(p)}</span><div><b>${p.title}</b><span class="note">${detail}, ${euro(p.price)}</span>${quantity(line.count, `data-line="${i}"`)}</div><div class="cart-line-end"><span>${euro(p.price * line.count)}</span><button type="button" data-remove="${i}" aria-label="Izņemt no groza: ${p.title}">Izņemt</button></div></li>`;
   }
 

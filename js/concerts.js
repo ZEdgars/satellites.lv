@@ -102,6 +102,7 @@
     playing.currentTime = 0;
     showProgress(0);
     showPlaying(true);
+    SLV.track('music_play', { file: config.audio[turn] });
     track.play().catch(() => {
       if (track !== playing) return; // apturēja, pirms sāka skanēt
       stopMusic();

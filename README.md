@@ -27,6 +27,7 @@ js/
   legal-lv.js         privātuma politika, sīkdatnes, pirkuma noteikumi
   core.js             palīgfunkcijas
   consent.js          sīkdatņu izvēle
+  analytics.js        Google Analytics (tikai pēc atļaujas)
   records.js          albumi un singli
   concerts.js         koncerti, video, mūzikas poga
   signup.js           pieteikšanās jaunumiem
@@ -36,6 +37,7 @@ js/
   lang.js             LV / EN pārslēgs
   main.js             palaišana
 
+audio/              mūzika lielās bildes pogai: ego-uguno.mp3
 fonts/              League Gothic, Instrument Sans (.woff2)
 images/             covers/ (vāciņi), covers/small/ (mazie vāciņi), photos/ (fotoarhīvs), lielā bilde, og.jpg
 ```
@@ -48,7 +50,9 @@ images/             covers/ (vāciņi), covers/small/ (mazie vāciņi), photos/ 
 | Jauns albums vai singls | `js/data.js`, `albums` vai `singles`, un vāciņš abās mapēs `images/covers/` un `images/covers/small/` |
 | “Strāvojumu” vāciņš | ieliec `stravojumi.jpg` abās vāciņu mapēs un izdzēs rindu `textCover` failā `js/data.js` |
 | Jauna fotogrāfija | fails `images/photos/` un rinda `js/data.js`, `photos` |
-| Prece, cena, izpārdots izmērs | `js/data.js`, `goods` |
+| Prece, cena, izpārdots | `js/data.js`, `goods` |
+| Mūzika lielās bildes pogai | fails mapē `audio/` un tā nosaukums `js/config.js`, `audio` |
+| Google Analytics ID | `js/config.js`, `gaId` |
 | Paslēpt veikalu | `js/config.js`, `showShop: false` |
 | Grupas nosaukums, adrese, e-pasts noteikumos | `js/config.js`, `owner` |
 | Ievads, dalībnieki, balvas | `index.html` |
