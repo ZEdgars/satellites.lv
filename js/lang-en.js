@@ -93,7 +93,7 @@ SLV.en = {
     'Jaunumi e-pastā': 'News by email',
     Klausīties: 'Listen',
     Sekot: 'Follow',
-    '© 2026 Satellites LV. Visas tiesības aizsargātas.': '© 2026 Satellites LV. All rights reserved.',
+    '© 2027 Satellites LV. Visas tiesības aizsargātas.': '© 2027 Satellites LV. All rights reserved.',
     Sīkdatnes: 'Cookies',
     'Pirkuma noteikumi': 'Terms of sale',
     'Sīkdatņu izvēle': 'Cookie choice',

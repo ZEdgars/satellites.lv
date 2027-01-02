@@ -2,18 +2,36 @@
 @use '../abstracts/variables' as *;
 @use '../abstracts/mixins' as *;
 
+$night: #0c1226; // tumšāks kājenes zilais
+
 .hero {
   position: relative;
   max-width: none;
+  isolation: isolate;
+}
+// Malas satumst kājenes zilajā tonī, gaisma paliek uz grupas
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 62% 78% at 47% 58%,
+    rgba($night, 0) 42%,
+    rgba($night, 0.34) 74%,
+    rgba($night, 0.72) 118%
+  );
 }
 .hero img {
   width: 100%;
   height: clamp(300px, 74vh, 860px);
   object-fit: cover;
   object-position: 46% 78%;
+  filter: saturate(0.86) contrast(1.04);
 }
 .hero-play {
   position: absolute;
+  z-index: 1;
   bottom: clamp(20px, 4vw, 48px);
   right: var(--px);
   display: flex;
@@ -78,6 +96,7 @@
 }
 .hero-player {
   position: absolute;
+  z-index: 1;
   bottom: clamp(20px, 4vw, 48px);
   right: var(--px);
   width: min(420px, calc(100% - 2 * var(--px)));
@@ -94,5 +113,13 @@
   .hero img {
     height: 56vh;
     object-position: 44% 80%;
+  }
+  .hero::after {
+    background: linear-gradient(
+      rgba($night, 0.5),
+      rgba($night, 0) 42%,
+      rgba($night, 0) 78%,
+      rgba($night, 0.4)
+    );
   }
 }

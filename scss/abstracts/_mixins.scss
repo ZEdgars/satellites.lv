@@ -18,3 +18,16 @@
     @content;
   }
 }
+
+// Logo zīmējums. Kontūra pielīdzina burtu biezumu virsrakstiem.
+@mixin logo {
+  overflow: visible;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+// “30 gadi” blakus logo. Fontam nav tievāka varianta, tāpēc kontūra fona krāsā notievina burtus.
+@mixin logo-years($background) {
+  -webkit-text-stroke: 0.022em $background;
+}

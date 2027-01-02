@@ -25,11 +25,12 @@ footer {
 .footer-grid > a svg {
   display: block;
   width: 100%;
-  fill: currentColor;
+  @include logo;
 }
 .footer-grid > a span {
   display: block;
   @include display(28.6cqw, 0.8);
+  @include logo-years($ink);
   text-transform: uppercase;
   color: $tint-light;
   margin-top: 3.4cqw;

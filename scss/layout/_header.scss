@@ -3,30 +3,34 @@
 @use '../abstracts/mixins' as *;
 
 .site-header {
-  padding: clamp(18px, 2.4vw, 36px) var(--px) clamp(16px, 2vw, 28px);
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 40px;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
+  gap: 6px 40px;
+  padding: clamp(14px, 1.7vw, 24px) var(--px);
 }
+// Mazs logo vienā rindā; viss aug līdzi vienam skaitlim
 .site-header h1 {
-  width: min(100%, clamp(280px, 40vw, 600px));
-  container-type: inline-size;
+  --logo: 176px; // nosaukuma platums
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--logo) * 0.06);
   font-size: 0;
 }
 .site-header svg {
-  display: block;
-  width: 100%;
-  fill: currentColor;
+  flex: none;
+  width: var(--logo);
+  @include logo;
 }
 .site-header h1 span {
-  display: block;
+  white-space: nowrap;
   text-transform: uppercase;
-  @include display(28.6cqw, 0.8);
+  @include display(calc(var(--logo) * 0.285), 0.73);
+  @include logo-years(#fff);
+  position: relative;
+  top: 0.018em; // burtu apakšmala sakrīt ar logo
   color: var(--tint);
-  margin-top: 3.4cqw;
-  letter-spacing: 0.005em;
 }
 nav,
 .nav-group {
@@ -35,11 +39,13 @@ nav,
   gap: 0 22px;
 }
 // Veikals un valoda ir atdalīti ar tievu līniju
-.nav-group + .nav-group {
+.nav-shop,
+.nav-lang {
   position: relative;
   padding-left: 22px;
 }
-.nav-group + .nav-group::before {
+.nav-shop::before,
+.nav-lang::before {
   content: '';
   position: absolute;
   left: 0;
@@ -62,11 +68,15 @@ nav button {
   text-decoration-thickness: 1px;
 }
 
-// Telefonā sadaļas ir pirmajā rindā, veikals un valoda otrajā
-@include below($bp-m) {
+// Šaurākā ekrānā izvēlne ir zem logo
+@include below($bp-xl) {
   nav {
     width: 100%;
   }
+}
+
+// Telefonā sadaļas ir pirmajā rindā, veikals un valoda otrajā
+@include below($bp-m) {
   .nav-group:first-child {
     width: 100%;
     column-gap: 17px;
@@ -74,13 +84,18 @@ nav button {
     padding-bottom: 4px;
     margin-bottom: 4px;
   }
-  .nav-group + .nav-group {
+  .nav-shop {
+    margin-left: 0;
     padding-left: 0;
   }
-  .nav-group + .nav-group::before {
+  .nav-shop::before {
     content: none;
   }
   .nav-lang {
     margin-left: auto;
+    padding-left: 0;
+  }
+  .nav-lang::before {
+    content: none;
   }
 }
