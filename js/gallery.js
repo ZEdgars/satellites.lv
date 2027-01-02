@@ -32,9 +32,17 @@
   const distance = (i) => Math.abs(position(i) - reel.scrollLeft);
   const current = () => figures.reduce((best, _, i) => (distance(i) < distance(best) ? i : best), 0);
 
-  const updateArrows = () => {
+  /* Īsā slīdjosla blakus bultiņām (pārlūka platā josla ir paslēpta). */
+  const bar = $('gallery-bar');
+  const range = () => reel.scrollWidth - reel.clientWidth;
+  let dragging = false;
+
+  const update = () => {
+    bar.hidden = range() < 4;
+    bar.style.setProperty('--part', reel.clientWidth / reel.scrollWidth);
+    if (!dragging) bar.value = (reel.scrollLeft / range()) * bar.max || 0;
     $('gallery-prev').disabled = reel.scrollLeft < 4;
-    $('gallery-next').disabled = reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 4;
+    $('gallery-next').disabled = reel.scrollLeft > range() - 4;
   };
 
   $('gallery-years').addEventListener('click', (e) => {
@@ -49,7 +57,17 @@
     e.preventDefault();
     show(current() + by);
   });
-  reel.addEventListener('scroll', updateArrows, { passive: true });
-  addEventListener('resize', updateArrows);
-  updateArrows();
+  bar.addEventListener('input', () => {
+    dragging = true;
+    reel.style.scrollSnapType = 'none'; // citādi bildes velkot lēkā
+    reel.scrollLeft = (bar.value / bar.max) * range();
+  });
+  bar.addEventListener('change', () => {
+    dragging = false;
+    show(current());
+    setTimeout(() => (reel.style.scrollSnapType = ''), 500);
+  });
+  reel.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
 })();

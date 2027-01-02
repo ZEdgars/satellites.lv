@@ -24,9 +24,13 @@
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 4px var(--px) 16px;
+  padding: 4px var(--px) 0;
+  scrollbar-width: none; // tās vietā ir .gallery-bar
   margin-inline: calc(-1 * var(--px));
   scroll-padding-inline: var(--px);
+}
+.gallery::-webkit-scrollbar {
+  display: none;
 }
 .gallery figure {
   flex: none;
@@ -46,7 +50,8 @@ figcaption .note {
 }
 .gallery-nav {
   display: flex;
-  margin-top: 6px;
+  align-items: center;
+  margin-top: clamp(20px, 2.4vw, 32px);
   gap: 12px;
   margin-left: -8px;
 }
@@ -71,4 +76,44 @@ figcaption .note {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
+}
+
+// Īsa slīdjosla: tieva līnija, biezākā daļa rāda, kur rindā esam
+@mixin bar-track {
+  height: 1px;
+  background: rgba(#111, 0.3);
+}
+@mixin bar-thumb {
+  box-sizing: border-box;
+  width: calc(var(--bar) * var(--part, 0.3));
+  height: 3px;
+  border: 0;
+  border-radius: 0;
+  background: #111;
+}
+.gallery-bar {
+  --bar: 140px;
+  appearance: none;
+  width: var(--bar);
+  height: 44px;
+  margin: 0 0 0 8px;
+  background: none;
+  cursor: pointer;
+}
+.gallery-bar[hidden] {
+  display: none;
+}
+.gallery-bar::-webkit-slider-runnable-track {
+  @include bar-track;
+}
+.gallery-bar::-moz-range-track {
+  @include bar-track;
+}
+.gallery-bar::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -1px;
+  @include bar-thumb;
+}
+.gallery-bar::-moz-range-thumb {
+  @include bar-thumb;
 }
