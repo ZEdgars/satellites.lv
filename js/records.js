@@ -78,7 +78,9 @@
   closeOnBackdrop(dialog);
   dialog.addEventListener('click', (e) => {
     const button = e.target.closest('[data-buy]');
-    if (button) SLV.shop.open(button.dataset.buy);
+    if (!button) return;
+    dialog.close();
+    SLV.shop.open(button.dataset.buy);
   });
   dialog.addEventListener('close', () => {
     $('record-content').innerHTML = '';
