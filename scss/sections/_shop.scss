@@ -30,7 +30,7 @@
 }
 .shop {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(28px, 3.4vw, 48px) clamp(14px, 2vw, 30px);
   align-items: start;
 }
@@ -145,10 +145,12 @@ button.product-art:hover + .product-name b {
   border-top: 1px solid var(--line);
   padding-top: 14px;
 }
-@include below($bp-m) {
+@include below($bp-l) {
   .shop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+@include below($bp-m) {
   .tabs {
     gap: 0 20px;
   }

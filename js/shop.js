@@ -28,7 +28,7 @@
 
   function art(p) {
     if (p.photo) return `<img src="${image(`shop/${p.photo}`)}" alt="${p.title}" loading="lazy">`;
-    const sleeve = cover(records.find(p.record), '(max-width: 760px) 35vw, 23vw');
+    const sleeve = cover(records.find(p.record), '(max-width: 900px) 35vw, 18vw');
     return p.category === 'cd' ? `<span class="cd">${sleeve}</span>` : `<span class="lp"><i></i>${sleeve}</span>`;
   }
 
@@ -42,9 +42,8 @@
   /* ---- Plaukts ---- */
   function renderShelf(category) {
     const list = goods.filter((p) => !category || p.category === category);
-    const empty = Object.keys(CATEGORIES).filter(
-      (id) => (!category || id === category) && !goods.some((p) => p.category === id),
-    );
+    // “Drīzumā” redzams tikai pašā tukšajā iedaļā, nevis pie visām precēm
+    const comingSoon = category && !list.length ? [category] : [];
     const status = list.length ? `${list.length} preces` : 'Drīzumā';
     $('shop-tabs').innerHTML =
       Object.entries({ '': 'Visas preces', ...CATEGORIES })
@@ -61,7 +60,7 @@
             .join('')}</ul></div>`,
       )
       .concat(
-        empty.map(
+        comingSoon.map(
           (id) => `<div class="coming-soon"><span class="display">${CATEGORIES[id]}</span><span>Drīzumā</span></div>`,
         ),
       )

@@ -604,7 +604,7 @@ SLV.data = {
   /* Veikals. id: preces kods (nemaini, to izmantos arī Stripe); category: 'cd', 'vinyl' vai 'accessories';
      record: ieraksta id, no kura ņemt vāciņu, vai photo: fails mapē images/shop/; price: eiro;
      options: formāts vai izmēri; soldOut: izpārdotie, piemēram ['M'].
-     Kamēr iedaļā nav nevienas preces, tajā redzams “Drīzumā”. */
+     Kamēr iedaļā nav nevienas preces, tajā (bet ne pie “Visas preces”) redzams “Drīzumā”. */
   goods: [
     {
       id: 'cd-svetdienas-svarki',
